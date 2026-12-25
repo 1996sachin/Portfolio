@@ -90,12 +90,12 @@ const ArchitectureConsole = () => {
             <span className="dot dot-yellow" />
             <span className="dot dot-green" />
           </div>
-          <span className="arch-console-title">sachin@infrastructure-control:~#</span>
+          <span className="arch-console-title">Infrastructure overview</span>
         </div>
 
         <div className="arch-toolbar-status">
           <span className="status-live-dot" />
-          <span className="status-live-text">45 NODES MONITORED · ISO 27001 ACTIVE</span>
+          <span className="status-live-text">45 production nodes monitored · ISO 27001 certified</span>
         </div>
       </div>
 
@@ -104,36 +104,40 @@ const ArchitectureConsole = () => {
         <button
           type="button"
           className={`arch-tab-btn ${activeTab === 'hybrid' ? 'active' : ''}`}
+          aria-pressed={activeTab === 'hybrid'}
           onClick={() => setActiveTab('hybrid')}
         >
-          <span className="tab-icon">🌐</span>
+          <span className="tab-icon">01</span>
           <span className="tab-label">Hybrid Cloud Fabric</span>
         </button>
 
         <button
           type="button"
           className={`arch-tab-btn ${activeTab === 'isms' ? 'active' : ''}`}
+          aria-pressed={activeTab === 'isms'}
           onClick={() => setActiveTab('isms')}
         >
-          <span className="tab-icon">🛡️</span>
+          <span className="tab-icon">02</span>
           <span className="tab-label">ISO 27001:2022 ISMS</span>
         </button>
 
         <button
           type="button"
           className={`arch-tab-btn ${activeTab === 'cicd' ? 'active' : ''}`}
+          aria-pressed={activeTab === 'cicd'}
           onClick={() => setActiveTab('cicd')}
         >
-          <span className="tab-icon">🚀</span>
+          <span className="tab-icon">03</span>
           <span className="tab-label">CI/CD Pipeline</span>
         </button>
 
         <button
           type="button"
           className={`arch-tab-btn ${activeTab === 'telemetry' ? 'active' : ''}`}
+          aria-pressed={activeTab === 'telemetry'}
           onClick={() => setActiveTab('telemetry')}
         >
-          <span className="tab-icon">📊</span>
+          <span className="tab-icon">04</span>
           <span className="tab-label">Live Telemetry</span>
         </button>
       </div>
@@ -156,8 +160,10 @@ const ArchitectureConsole = () => {
                   const isSelected = selectedNodeId === node.id
                   return (
                     <div key={node.id} className="arch-topology-step">
-                      <div
+                      <button
+                        type="button"
                         className={`arch-node-card ${isSelected ? 'selected' : ''}`}
+                        aria-pressed={isSelected}
                         onClick={() => setSelectedNodeId(node.id)}
                       >
                         <div className="node-card-top">
@@ -166,7 +172,7 @@ const ArchitectureConsole = () => {
                         </div>
                         <h4 className="node-title">{node.name}</h4>
                         <p className="node-role">{node.role}</p>
-                      </div>
+                      </button>
 
                       {idx < hybridNodes.length - 1 && (
                         <div className="arch-topology-connector">
@@ -210,7 +216,7 @@ const ArchitectureConsole = () => {
               className="arch-tab-pane"
             >
               <div className="arch-isms-banner">
-                <div className="isms-shield-icon">🛡️</div>
+                <div className="isms-shield-icon">ISO</div>
                 <div>
                   <h4 className="isms-banner-title">
                     Official ISO 27001:2022 ISMS Certification Implementation

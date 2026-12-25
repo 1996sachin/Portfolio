@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import PageWrapper from '../components/PageWrapper'
 import { usePortfolioContent } from '../context/ContentContext'
 import TiltCard from '../components/TiltCard'
+import { Link } from 'react-router-dom'
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -24,7 +25,7 @@ const itemVariants = {
 
 const AboutPage = () => {
   const {
-    content: { aboutHighlights, narrative },
+    content: { aboutHighlights, narrative, educationTimeline },
   } = usePortfolioContent()
 
   return (
@@ -66,6 +67,28 @@ const AboutPage = () => {
           ))}
         </motion.div>
       </motion.section>
+
+      <section className="about-education-section" aria-labelledby="about-education-title">
+        <div className="section-block-header">
+          <div>
+            <span className="section-eyebrow">Education</span>
+            <h2 id="about-education-title">Education &amp; Training</h2>
+          </div>
+          <Link className="btn btn-secondary view-all-link" to="/education">
+            Full Education History →
+          </Link>
+        </div>
+        <div className="about-education-grid">
+          {educationTimeline.map((item) => (
+            <article key={`${item.title}-${item.period}`} className="about-education-card">
+              <span className="education-period">{item.period || 'Education'}</span>
+              <h3>{item.title}</h3>
+              {item.College && <p>{item.College}</p>}
+              <span className="education-location">{item.place}</span>
+            </article>
+          ))}
+        </div>
+      </section>
     </PageWrapper>
   )
 }

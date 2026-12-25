@@ -21,6 +21,9 @@ export type SkillCategory = {
 }
  
 export type HeroContent = {
+  headlineBefore: string
+  headlineHighlight: string
+  headlineAfter: string
   name: string
   title: string
   summary: string
@@ -75,10 +78,13 @@ export type PortfolioContent = {
 }
  
 export const heroContent = {
+  headlineBefore: 'I build ',
+  headlineHighlight: 'reliable cloud systems',
+  headlineAfter: ' for teams that need to stay secure.',
   name: 'Sachin Singh',
   title: 'DevOps & System Engineer',
   summary:
-    'I manage hybrid infrastructure, harden production systems, and led ISO 27001:2022 ISMS implementation, successfully securing official ISO 27001:2022 certification for Sociair.',
+    'I manage hybrid infrastructure and harden production systems. I also led the ISO 27001:2022 implementation that earned certification for Sociair.',
   availability: 'Open to DevOps, Cloud Infrastructure, and Security-focused opportunities.',
   primaryCta: { label: 'View Experience', href: '/experience' },
   secondaryCta: { label: 'Get in touch', href: '/contact' },

@@ -3,12 +3,10 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { usePortfolioContent } from '../context/ContentContext'
 
 const navLinks = [
-  { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Experience', to: '/experience' },
   { label: 'Projects', to: '/projects' },
   { label: 'Skills', to: '/skills' },
-  { label: 'Education', to: '/education' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -16,7 +14,7 @@ interface NavbarProps {
   onOpenCommandPalette?: () => void
 }
 
-const Navbar = ({ onOpenCommandPalette }: NavbarProps) => {
+const Navbar = (_props: NavbarProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const location = useLocation()
   const { content: { heroContent } } = usePortfolioContent()
@@ -64,9 +62,10 @@ const Navbar = ({ onOpenCommandPalette }: NavbarProps) => {
                 <NavLink
                   key={link.to}
                   to={link.to}
-                  className={({ isActive }) =>
-                    `nav-link ${isActive || location.pathname === link.to ? 'active' : ''}`
-                  }
+                  className={({ isActive }) => {
+                    const educationBelongsToAbout = link.to === '/about' && location.pathname === '/education'
+                    return `nav-link ${isActive || educationBelongsToAbout ? 'active' : ''}`
+                  }}
                   onClick={closeMenu}
                 >
                   {link.label}
@@ -74,26 +73,14 @@ const Navbar = ({ onOpenCommandPalette }: NavbarProps) => {
               ))}
 
               <div className="nav-actions-mobile">
-                {onOpenCommandPalette && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      closeMenu()
-                      onOpenCommandPalette()
-                    }}
-                    className="nav-cta-btn secondary"
-                  >
-                    <span>⌘ Search</span>
-                  </button>
-                )}
                 <a
                   href={resumeHref}
                   download="Sachin-Singh-Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="nav-cta-btn secondary"
+                  className="nav-cv-link"
                 >
-                  CV ↓
+                  Download CV
                 </a>
                 <NavLink to="/contact" onClick={closeMenu} className="nav-cta-btn primary">
                   Hire Me
@@ -102,29 +89,15 @@ const Navbar = ({ onOpenCommandPalette }: NavbarProps) => {
             </nav>
 
             <div className="nav-actions-desktop">
-              {onOpenCommandPalette && (
-                <button
-                  type="button"
-                  className="nav-cmd-trigger"
-                  onClick={onOpenCommandPalette}
-                  title="Search & Quick Actions (⌘K)"
-                >
-                  <span className="cmd-icon">⌘</span>
-                  <span className="cmd-label">Quick Actions</span>
-                  <kbd className="cmd-kbd">⌘K</kbd>
-                </button>
-              )}
-
               <a
                 href={resumeHref}
                 download="Sachin-Singh-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="nav-cta-btn secondary"
+                className="nav-cv-link"
                 title="Download Resume"
               >
-                <span>CV</span>
-                <span className="download-icon">↓</span>
+                Download CV
               </a>
               <NavLink to="/contact" className="nav-cta-btn primary">
                 Hire Me

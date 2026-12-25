@@ -55,7 +55,7 @@ const Footer = () => {
 
       <div className="footer-bottom">
         <p className="footer-copyright">
-          © {currentYear} Sachin Singh. Engineered with precision &amp; security.
+          © {currentYear} Sachin Singh · Kathmandu, Nepal
         </p>
         <div className="footer-meta-tags">
           <span className="footer-tag">ISO 27001:2022</span>

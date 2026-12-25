@@ -27,6 +27,30 @@ const HeroForm = ({ data, onChange }: HeroFormProps) => {
   return (
     <div className="admin-form">
       <label>
+        Headline before highlight
+        <input
+          type="text"
+          value={data.headlineBefore}
+          onChange={(e) => handleChange('headlineBefore', e.target.value)}
+        />
+      </label>
+      <label>
+        Headline highlight
+        <input
+          type="text"
+          value={data.headlineHighlight}
+          onChange={(e) => handleChange('headlineHighlight', e.target.value)}
+        />
+      </label>
+      <label>
+        Headline after highlight
+        <input
+          type="text"
+          value={data.headlineAfter}
+          onChange={(e) => handleChange('headlineAfter', e.target.value)}
+        />
+      </label>
+      <label>
         Name
         <input
           type="text"

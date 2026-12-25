@@ -8,7 +8,7 @@ import ArchitectureConsole from '../components/ArchitectureConsole'
 const heroStats = [
   { label: 'Production Servers', value: '45+' },
   { label: 'ISO 27001:2022', value: 'Certified' },
-  { label: 'System Uptime Target', value: '99.9%' },
+  { label: 'ISMS Certification', value: 'Certified' },
   { label: 'Professional Certs', value: '6' },
 ]
 
@@ -22,7 +22,7 @@ const marqueeItems = [
 const bentoFeatures = [
   {
     id: 'cloud-net',
-    icon: '🌐',
+    number: '01',
     title: 'Hybrid Cloud & Networking',
     desc: 'Architecting secure multi-tier AWS environments integrated seamlessly with bare-metal on-premise clusters via high-throughput L2 IPSec VPN tunnels.',
     tags: ['AWS VPC', 'Route 53', 'Fortinet NGFW', 'L2 IPSec', 'FortiSwitch'],
@@ -30,7 +30,7 @@ const bentoFeatures = [
   },
   {
     id: 'isms-sec',
-    icon: '🛡️',
+    number: '02',
     title: 'ISO 27001 ISMS & Hardening',
     desc: 'Led the comprehensive ISO 27001:2022 ISMS implementation for Sociair SaaS, authoring policies, risk treatment plans, and passing external certification audits.',
     tags: ['ISO 27001:2022', 'ISMS Policy', 'Risk Assessment', 'SoA', 'CIS Hardening'],
@@ -38,7 +38,7 @@ const bentoFeatures = [
   },
   {
     id: 'cicd-auto',
-    icon: '⚡',
+    number: '03',
     title: 'CI/CD & Container Automation',
     desc: 'Eliminating deployment toil through automated Jenkins pipelines, immutable Docker containerization, and zero-downtime rolling update strategies.',
     tags: ['Jenkins CI', 'Docker', 'Bash Automation', 'Zero-Downtime', 'GitOps'],
@@ -46,7 +46,7 @@ const bentoFeatures = [
   },
   {
     id: 'obs-mon',
-    icon: '📊',
+    number: '04',
     title: 'Proactive Telemetry & SOC',
     desc: 'Full-stack infrastructure observability with Zabbix and Grafana, monitoring hardware sensors, network latency, and automated incident escalation.',
     tags: ['Zabbix HA', 'Grafana', 'SNMP & iDRAC', 'SOC Analysis', 'Log Retention'],
@@ -75,7 +75,7 @@ const itemVariants = {
 
 const HomePage = () => {
   const {
-    content: { heroContent, projectShowcase, skillMatrix },
+    content: { heroContent, projectShowcase },
   } = usePortfolioContent()
 
   const handleOpenCmd = () => {
@@ -98,7 +98,7 @@ const HomePage = () => {
           </div>
 
           <h1 className="hero-headline">
-            Architecting <span className="headline-gradient">Resilient Cloud Systems</span> &amp; Zero-Trust Security.
+            {heroContent.headlineBefore}<span className="headline-gradient">{heroContent.headlineHighlight}</span>{heroContent.headlineAfter}
           </h1>
 
           <p className="hero-summary">
@@ -186,9 +186,9 @@ const HomePage = () => {
         <div className="console-section-header">
           <div className="console-header-badge">
             <span className="badge-pulse" />
-            <span>INTERACTIVE SYSTEM EXPLORER</span>
+            <span>A closer look</span>
           </div>
-          <h2>Live Infrastructure Architecture &amp; Security Controls</h2>
+          <h2>How the production setup fits together</h2>
           <p className="console-header-sub">
             Click through the tabs below to inspect the production topology, ISO 27001 ISMS implementation, and automated deployment pipelines.
           </p>
@@ -214,7 +214,7 @@ const HomePage = () => {
         <div className="section-block-header">
           <div>
             <span className="section-eyebrow">Engineering Pillars</span>
-            <h2>Core Competencies &amp; Infrastructure Mastery</h2>
+            <h2>The work I do</h2>
           </div>
           <Link className="btn btn-secondary view-all-link" to="/experience">
             View Career Timeline →
@@ -223,9 +223,9 @@ const HomePage = () => {
 
         <div className="bento-grid">
           {bentoFeatures.map((feature) => (
-            <TiltCard key={feature.id} className="bento-card">
+            <div key={feature.id} className="bento-card">
               <div className="bento-card-top">
-                <span className="bento-icon">{feature.icon}</span>
+                <span className="bento-icon">{feature.number}</span>
                 <span className="bento-badge">{feature.badge}</span>
               </div>
               <h3 className="bento-title">{feature.title}</h3>
@@ -235,7 +235,7 @@ const HomePage = () => {
                   <span key={tag} className="tech-badge">{tag}</span>
                 ))}
               </div>
-            </TiltCard>
+            </div>
           ))}
         </div>
       </motion.section>
@@ -245,7 +245,7 @@ const HomePage = () => {
         <div className="section-block-header">
           <div>
             <span className="section-eyebrow">Selected Builds</span>
-            <h2>Production-Grade Projects &amp; Systems</h2>
+            <h2>Projects and systems I’ve worked on</h2>
           </div>
           <Link className="btn btn-secondary view-all-link" to="/projects">
             All Projects →
@@ -277,34 +277,6 @@ const HomePage = () => {
         </div>
       </motion.section>
 
-      {/* Skills Matrix Preview */}
-      <motion.section className="section-block" variants={itemVariants}>
-        <div className="section-block-header">
-          <div>
-            <span className="section-eyebrow">Skills Matrix</span>
-            <h2>Infrastructure, Security &amp; Automation Tooling</h2>
-          </div>
-          <Link className="btn btn-secondary view-all-link" to="/skills">
-            Full Tech Stack →
-          </Link>
-        </div>
-
-        <div className="skills-overview-grid">
-          {skillMatrix.slice(0, 4).map((category) => (
-            <TiltCard key={category.title} className="skill-category-card">
-              <h3 className="category-title">{category.title}</h3>
-              <ul className="category-list">
-                {category.skills.slice(0, 4).map((skill) => (
-                  <li key={skill} className="category-item">
-                    <span className="item-check">✓</span>
-                    <span>{skill}</span>
-                  </li>
-                ))}
-              </ul>
-            </TiltCard>
-          ))}
-        </div>
-      </motion.section>
     </motion.section>
   )
 }
